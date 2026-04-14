@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snap Builder - Unit 9 Social Issues</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- VECTOR SUNSET BACKGROUND (always visible) -->
+  <div class="sunset-bg">
+    <div class="moon"></div>
+    <div class="stars">
+      <div class="star"></div><div class="star"></div><div class="star"></div>
+      <div class="star"></div><div class="star"></div><div class="star"></div>
+      <div class="star"></div><div class="star"></div><div class="star"></div>
+      <div class="star"></div><div class="star"></div><div class="star"></div>
+      <div class="star"></div><div class="star"></div><div class="star"></div>
+      <div class="star"></div><div class="star"></div><div class="star"></div>
+      <div class="star"></div><div class="star"></div>
+    </div>
+    <div class="birds">~ ~ ~ ~ ~</div>
+    <div class="sun"></div>
+    <div class="sun-bands"></div>
+    <div class="mountains"></div>
+    <div class="trees">
+      <div class="tree"></div>
+      <div class="tree"></div>
+      <div class="tree"></div>
+      <div class="tree"></div>
+      <div class="tree"></div>
+      <div class="tree"></div>
+    </div>
+    <div class="ground"></div>
+  </div>
+
+  <!-- CONTENT (above background) -->
+  <div class="content-layer">
+
+    <!-- START SCREEN -->
+    <div id="start-screen">
+      <div class="snap-icon">&#127773;</div>
+      <h1>Snap Builder</h1>
+      <p class="subtitle">Unit 9 - Social Issues | Sentence Builder</p>
+      <div class="start-info">
+        <h3>How to Play</h3>
+        <ul>
+          <li>Click the word cards in the correct sentence order</li>
+          <li>Click fast for combos! (3+ correct in quick succession)</li>
+          <li>Wrong click = chain resets, 3 mistakes = sentence returns later</li>
+          <li>Beat the timer before the sun sets!</li>
+          <li>Complete all 14 sentences to win</li>
+        </ul>
+      </div>
+      <button class="btn" onclick="startGame()">Start Snapping</button>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="game-screen">
+      <div class="game-container">
+
+        <div class="top-bar">
+          <div>
+            <span class="stat-lbl">Progress</span>
+            <span class="stat-val" id="progress-val">0 / 14</span>
+          </div>
+          <span class="stat-lbl" id="mistakes-lbl">Mistakes: 0</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="timer-track">
+          <div class="timer-fill" id="timer-fill"></div>
+        </div>
+
+        <div class="game-layout">
+
+          <!-- LEFT: Build area + Pieces -->
+          <div class="left-panel">
+            <div class="build-area">
+              <div class="build-label">Your sentence</div>
+              <div class="build-slots" id="build-slots">
+                <span class="build-placeholder">Click words in order...</span>
+              </div>
+            </div>
+            <div class="pieces-area" id="pieces-area"></div>
+          </div>
+
+          <!-- RIGHT: Vocab + Streak + Feedback + Next -->
+          <div class="right-panel">
+            <div class="vocab-hint">
+              <div class="hint-label">Vocabulary</div>
+              <div class="hint-word" id="hint-word"></div>
+              <div class="hint-def" id="hint-def"></div>
+            </div>
+            <div class="streak-badge" id="streak-badge">-</div>
+            <div class="feedback" id="feedback"></div>
+            <button class="next-btn" id="next-btn" onclick="nextRound()">Next Sentence</button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Combo popup -->
+      <div class="combo-display" id="combo-display"></div>
+    </div>
+
+    <!-- END SCREEN -->
+    <div id="end-screen">
+      <div class="end-card">
+        <div class="trophy" id="end-emoji">&#127749;</div>
+        <h2>Sunset Complete!</h2>
+        <p class="end-sub">All 14 sentences snapped before the sun set!</p>
+        <div class="end-stats">
+          <div class="end-stat">
+            <div class="stat-num" id="final-completed">14</div>
+            <div class="stat-label">Completed</div>
+          </div>
+          <div class="end-stat">
+            <div class="stat-num" id="final-mistakes">0</div>
+            <div class="stat-label">Mistakes</div>
+          </div>
+          <div class="end-stat">
+            <div class="stat-num" id="final-streak">0</div>
+            <div class="stat-label">Best Combo</div>
+          </div>
+        </div>
+        <div class="vocab-review">
+          <h4>Vocabulary Review</h4>
+          <table class="vocab-table">
+            <thead><tr><th>Word</th><th>Meaning</th><th>Sentence</th><th></th></tr></thead>
+            <tbody id="vocab-tbody"></tbody>
+          </table>
+        </div>
+        <button class="btn" onclick="startGame()">Play Again</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
